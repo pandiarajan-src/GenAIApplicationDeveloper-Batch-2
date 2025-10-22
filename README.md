@@ -1,7 +1,7 @@
 # GenAI Application Developer - Batch 2
 ## Machine Learning Projects Repository
 
-This repository contains two comprehensive machine learning projects demonstrating different algorithms and use cases in business analytics and human resources.
+This repository contains three comprehensive machine learning projects demonstrating different algorithms and use cases in business analytics, human resources, and medical prediction.
 
 ## 📋 Table of Contents
 - [Project Overview](#project-overview)
@@ -15,10 +15,11 @@ This repository contains two comprehensive machine learning projects demonstrati
 
 ## 🎯 Project Overview
 
-This repository showcases two machine learning applications:
+This repository showcases three machine learning applications:
 
 1. **Sales Prediction using Multivariate Linear Regression** - Predicts product sales based on advertising budget allocation
 2. **Employee Attrition Prediction using K-Nearest Neighbors** - Predicts employee turnover risk
+3. **Pima Indians Diabetes Prediction using Neural Network** - Predicts diabetes outcome using a small MLP model
 
 Both projects include comprehensive data analysis, visualization, and model evaluation with business insights.
 
@@ -58,7 +59,8 @@ All datasets are stored in the `data/` directory:
 ```
 data/
 ├── ad_budget_vs_sales.csv      # Advertising budget and sales data
-└── employee_attrition.csv      # Employee demographics and attrition data
+├── employee_attrition.csv      # Employee demographics and attrition data
+└── pima-indians-diabetes.csv   # (optional) Pima Indians Diabetes dataset - 8 features + target (no header)
 ```
 
 ### Dataset Descriptions
@@ -76,6 +78,17 @@ data/
 - **JobSatisfaction**: Satisfaction level (1-4 scale)
 - **YearsAtCompany**: Tenure in years
 - **Attrition**: Target variable (0=No, 1=Yes)
+
+#### `pima-indians-diabetes.csv` (expected format)
+- **Pregnancies**: Number of times pregnant
+- **Glucose**: Plasma glucose concentration
+- **BloodPressure**: Diastolic blood pressure (mm Hg)
+- **SkinThickness**: Triceps skin fold thickness (mm)
+- **Insulin**: 2-Hour serum insulin (mu U/ml)
+- **BMI**: Body mass index (weight in kg/(height in m)^2)
+- **DiabetesPedigreeFunction**: Diabetes pedigree function
+- **Age**: Age (years)
+- **Outcome**: Class variable (0: No diabetes, 1: Diabetes)
 
 ## 🛠 Installation
 
@@ -116,6 +129,26 @@ python employee_attrition_prediction_knn.py data/employee_attrition.csv
 - Detailed classification analysis printed to console
 - `employee_attrition_knn_analysis.png` - Comprehensive analysis dashboard
 - `employee_attrition_feature_distributions.png` - Feature distribution analysis
+
+### Running the Pima Diabetes Neural Network
+
+```bash
+python pima_diabetes_neural_network.py --file data/pima-indians-diabetes.csv
+```
+
+Notes on CSV input format (required):
+- The script expects a CSV file with no header and exactly 9 columns: 8 feature columns followed by the target column.
+- Column order (no header expected): Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction, Age, Outcome
+- Outcome should be 0 or 1 (numeric).
+
+**Expected Output:**
+- Console output with dataset summary, model summary, training progress, and evaluation metrics
+- `pima_diabetes_neural_network.png` - Visualization of the network architecture
+- `pima_diabetes_training_history.png` - Training and validation accuracy/loss plots
+- `pima_diabetes_roc_curve.png` - ROC curve and AUC
+- `pima_diabetes_confusion_matrix.png` - Confusion matrix heatmap
+
+
 
 ### Command Line Usage Examples
 
