@@ -1,7 +1,7 @@
 # GenAI Application Developer - Batch 2
 ## Machine Learning Projects Repository
 
-This repository contains three comprehensive machine learning projects demonstrating different algorithms and use cases in business analytics, human resources, and medical prediction.
+This repository contains four comprehensive machine learning projects demonstrating different algorithms and use cases in business analytics, human resources, medical prediction, and real estate.
 
 ## 📋 Table of Contents
 - [Project Overview](#project-overview)
@@ -15,11 +15,12 @@ This repository contains three comprehensive machine learning projects demonstra
 
 ## 🎯 Project Overview
 
-This repository showcases three machine learning applications:
+This repository showcases four machine learning applications:
 
 1. **Sales Prediction using Multivariate Linear Regression** - Predicts product sales based on advertising budget allocation
 2. **Employee Attrition Prediction using K-Nearest Neighbors** - Predicts employee turnover risk
 3. **Pima Indians Diabetes Prediction using Neural Network** - Predicts diabetes outcome using a small MLP model
+4. **House Price Prediction with 3D Visualization** - Predicts house prices and creates interactive 3D visualizations
 
 Both projects include comprehensive data analysis, visualization, and model evaluation with business insights.
 
@@ -51,6 +52,30 @@ Both projects include comprehensive data analysis, visualization, and model eval
 - Interactive visualizations
 - Retention recommendations
 
+### 3. Pima Indians Diabetes Prediction (Neural Network)
+**File:** `pima_diabetes_neural_network.py`
+
+**Purpose:** Builds, trains, and evaluates a small Multi-Layer Perceptron (MLP) to predict diabetes (Outcome) using the Pima Indians dataset. The script also generates visualizations for the network architecture, training history, ROC curve, and confusion matrix.
+
+**Key Features:**
+- Data validation and sanity checks for CSV input
+- Neural network model construction (2 hidden layers: 12 and 8 neurons)
+- Training with validation, plotting training history
+- ROC curve and confusion matrix generation
+- Visual network architecture drawing
+
+### 4. House Price Prediction with 3D Visualization (Linear Regression)
+**File:** `house_price_prediction_3d_plot.py`
+
+**Purpose:** Creates a linear regression model to predict house prices based on square footage and number of bedrooms, with comprehensive 3D visualization showing the relationship between features and predicted prices.
+
+**Key Features:**
+- Linear regression modeling with two features (square feet and bedrooms)
+- Interactive 3D surface plot showing prediction landscape
+- Model performance evaluation (MSE, RMSE, R²)
+- Multiple 2D analysis plots (actual vs predicted, residuals, feature relationships)
+- Model coefficient display and interpretation
+
 ## 📊 Data
 
 ### Data Location
@@ -60,7 +85,8 @@ All datasets are stored in the `data/` directory:
 data/
 ├── ad_budget_vs_sales.csv      # Advertising budget and sales data
 ├── employee_attrition.csv      # Employee demographics and attrition data
-└── pima-indians-diabetes.csv   # (optional) Pima Indians Diabetes dataset - 8 features + target (no header)
+├── pima-indians-diabetes.csv   # (optional) Pima Indians Diabetes dataset - 8 features + target (no header)
+└── home.csv                    # House price data - square feet, bedrooms, price (no header)
 ```
 
 ### Dataset Descriptions
@@ -89,6 +115,11 @@ data/
 - **DiabetesPedigreeFunction**: Diabetes pedigree function
 - **Age**: Age (years)
 - **Outcome**: Class variable (0: No diabetes, 1: Diabetes)
+
+#### `home.csv` (expected format)
+- **Square Feet**: Total square footage of the house
+- **Bedrooms**: Number of bedrooms in the house
+- **Price**: House price in dollars (target variable)
 
 ## 🛠 Installation
 
@@ -148,7 +179,22 @@ Notes on CSV input format (required):
 - `pima_diabetes_roc_curve.png` - ROC curve and AUC
 - `pima_diabetes_confusion_matrix.png` - Confusion matrix heatmap
 
+### Running the House Price Prediction with 3D Visualization
 
+```bash
+python house_price_prediction_3d_plot.py data/home.csv
+```
+
+Notes on CSV input format (required):
+- The script expects a CSV file with no header and exactly 3 columns: square_feet, bedrooms, price
+- All values must be numeric
+- Column order (no header expected): Square Feet, Bedrooms, Price
+
+**Expected Output:**
+- Console output with data summary, model coefficients, and performance metrics
+- Interactive 3D surface plot showing the prediction landscape
+- Additional 2D analysis plots (actual vs predicted, price vs features, residuals)
+- Model equation displayed in the visualization
 
 ### Command Line Usage Examples
 
@@ -159,7 +205,13 @@ python advertising_sales_prediction_mvlr.py "data/ad_budget_vs_sales.csv"
 # Employee attrition prediction
 python employee_attrition_prediction_knn.py "data/employee_attrition.csv"
 
-# Alternative: You can also run without specifying the file path
+# Pima diabetes prediction with neural network
+python pima_diabetes_neural_network.py --file "data/pima-indians-diabetes.csv"
+
+# House price prediction with 3D visualization
+python house_price_prediction_3d_plot.py "data/home.csv"
+
+# Alternative: Employee attrition script can run without specifying file path
 # The script will prompt you to enter the file path
 python employee_attrition_prediction_knn.py
 ```
